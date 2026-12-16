@@ -14,12 +14,10 @@
         system:
         let
           pkgs = nixpkgs.legacyPackages.${system};
-          # winit/wgpu dlopen these at runtime, so bake them into the rpath.
+          # winit dlopens these at runtime, so bake them into the rpath.
           runtimeLibs = with pkgs; [
             wayland
             libxkbcommon
-            vulkan-loader
-            libGL
           ];
         in
         {
