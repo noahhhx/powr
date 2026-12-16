@@ -1,12 +1,10 @@
 { pkgs, lib, ... }:
 let
-  # winit/wgpu dlopen these at runtime rather than linking them, so they
+  # winit dlopens these at runtime rather than linking them, so they
   # must be findable via LD_LIBRARY_PATH on NixOS.
   runtimeLibs = with pkgs; [
     wayland
     libxkbcommon
-    vulkan-loader
-    libGL
   ];
 in
 {

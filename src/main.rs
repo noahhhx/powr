@@ -171,6 +171,11 @@ fn build_button(
 }
 
 fn main() -> iced::Result {
+    // Scanning the system fonts takes ~10 ms. Do it while the window is being set up.
+    std::thread::spawn(|| {
+        let _ = iced::advanced::graphics::text::font_system();
+    });
+
     let config = match load_or_init() {
         Ok(v) => v,
         Err(err) => {
