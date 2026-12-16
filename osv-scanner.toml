@@ -1,0 +1,20 @@
+# Read by osv-scanner, and so by the OpenSSF Scorecard Vulnerabilities check.
+# Only ignore an advisory that no upgrade fixes. Give each entry a reason and
+# delete it once it stops applying.
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0253"
+reason = """
+lru 0.16 is only depended on by cryoglyph, which iced pulls in for its wgpu
+renderer. powr builds iced with the tiny-skia renderer only, so neither crate
+is compiled (`cargo tree --target all` does not list them). cryoglyph 0.1.0 is
+the latest release and still requires lru 0.16.
+"""
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0192"
+reason = """
+ttf-parser is unmaintained, with no patched release. It is reached through
+iced 0.14 (cosmic-text -> fontdb) and sctk-adwaita, the latest releases of each.
+Drop this entry when iced moves to a maintained font parser.
+"""
