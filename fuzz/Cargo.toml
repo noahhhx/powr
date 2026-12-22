@@ -1,0 +1,25 @@
+[package]
+name = "powr-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2024"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+serde = { version = "1.0.229", features = ["derive"] }
+toml = "1.1.6"
+# The config code only uses iced::Color, which lives in iced_core.
+iced = { package = "iced_core", version = "0.14.0" }
+
+[[bin]]
+name = "config"
+path = "fuzz_targets/config.rs"
+test = false
+doc = false
+bench = false
+
+[workspace]
+members = ["."]

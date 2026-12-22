@@ -11,6 +11,14 @@ devenv shell
 cargo run
 ```
 
+## Fuzzing
+
+The user config parser has a [cargo-fuzz](https://github.com/rust-fuzz/cargo-fuzz) target (needs nightly Rust):
+
+```sh
+cargo fuzz run config
+```
+
 ## Installing
 
 TODO - Nix + Hyprland
